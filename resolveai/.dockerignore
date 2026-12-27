@@ -1,0 +1,13 @@
+.venv
+.git
+.env
+.cache
+.chroma
+logs
+__pycache__
+*.pyc
+.pytest_cache
+data/shopeasy.db
+evals/results
+frontend/node_modules
+frontend/dist

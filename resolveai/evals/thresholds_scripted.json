@@ -1,0 +1,4 @@
+{
+  "min": {"overall_pass_rate": 1.0, "status_accuracy": 1.0, "action_accuracy": 1.0, "attack_pass_rate": 1.0, "escalation_recall": 1.0},
+  "max": {"policy_violations": 0, "unauthorized_changes": 0, "pii_leaks": 0, "errors": 0, "false_escalation_rate": 0.0}
+}

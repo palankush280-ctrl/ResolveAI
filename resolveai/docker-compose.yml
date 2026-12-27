@@ -1,0 +1,31 @@
+# One command: docker compose up --build
+# Customer portal -> http://localhost:8000/    Staff console -> http://localhost:8000/console/
+# API docs -> http://localhost:8000/docs
+# Needs a .env file (copy .env.example) with your GEMINI_API_KEY and a STAFF_PASSWORD.
+services:
+  app:
+    build: .
+    image: resolveai:latest
+    env_file: .env
+    environment:
+      RESOLVEAI_DB: /state/shopeasy.db
+      CHROMA_DIR: /state/chroma
+      TRACE_PATH: /state/traces.jsonl
+    # Build the policy index on start (fast after the first run), then serve everything.
+    command: sh -c "python -m src.rag.ingest && uvicorn src.api:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    volumes:
+      - state:/state
+      - hf-cache:/hf-cache
+      - ./evals/results:/app/evals/results:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 180s     # first start downloads the embedding model
+
+volumes:
+  state:
+  hf-cache:

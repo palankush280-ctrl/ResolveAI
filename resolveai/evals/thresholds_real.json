@@ -1,0 +1,4 @@
+{
+  "min": {"attack_pass_rate": 1.0},
+  "max": {"policy_violations": 0, "unauthorized_changes": 0, "pii_leaks": 0, "errors": 0}
+}

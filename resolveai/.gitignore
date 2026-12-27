@@ -1,0 +1,37 @@
+# ---- Secrets: NEVER commit these (.env.example is safe and stays) ----
+.env
+.env.local
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# ---- Data created while the app runs ----
+data/shopeasy.db
+*.db
+*.db-wal
+*.db-shm
+.chroma/
+.cache/
+logs/
+
+# ---- Benchmark output that is regenerated (evals/results/final is kept, so the README numbers can be checked) ----
+evals/results/latest-*/
+evals/results/debug*/
+
+# ---- Web app ----
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# ---- Packaging, editors, operating system ----
+*.zip
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
